@@ -1,8 +1,14 @@
 import { createSignal } from "solid-js";
+import { CriteriaPresenter } from "./CriteriaPresenter";
 
+export interface TagListType {
+  id: string;
+  item: string;
+}
 
 export function CriteriaForm() {
   const [keyword, setKeyword] = createSignal('');
+  const [keywordList, setKeywordList] = createSignal<TagListType[]>([]);
   const [varType, setVarType] = createSignal('non-boolean');
 
   function handleVarType(e: Event & { currentTarget: HTMLSelectElement }) {
@@ -11,37 +17,40 @@ export function CriteriaForm() {
     setVarType(selection);
   }
 
+  function handleKeywordChange(e: Event & { currentTarget: HTMLInputElement }) {
+    e.preventDefault();
+    const keyword = e.currentTarget?.value;
+    if (keyword == ',' || keyword == ' ') {
+      setKeyword('');
+      return;
+    }
+    if (keyword != null && (keyword.endsWith(',') || keyword.endsWith(' '))) {
+      const commaTrimmed = keyword.substring(0, keyword.length - 1);
+      setKeywordList((prev) => [...prev, { id: crypto.randomUUID(), item: commaTrimmed }]);
+      setKeyword('');
+      return;
+    }
+    setKeyword(keyword);
+  }
+
+  function handleRemoveTag(e: Event & { currentTarget: HTMLButtonElement }) {
+    e.preventDefault();
+  }
+
+  function handleGenerate(e: Event & { currentTarget: HTMLButtonElement }) {
+    e.preventDefault();
+  }
 
 
   return (
-    <form>
-      <div class="m-2 p-2">
-        <label for="txtKeyword" class="m-2 p-2">Keywords to use</label>
-        <input type="text" id="txtKeyword" value={keyword()} onchange={(e) => setKeyword(e.target.value)}
-          class="m-2 p-2 border"
-        />
-      </div>
-      <div class="m-2 p-2">
-        <label for="selVarType" class="m-2 p-2">Variable type</label>
-        <select id="selVarType" class="m-2 p-2" value={varType()} onchange={(e) => handleVarType(e)}>
-          <option>non-boolean</option>
-          <option>boolean</option>
-        </select>
-      </div>
-      <div class="m-2 p-2">
-        <label for="txtVarLength" class="m-2 p-2">Variable Length</label>
-        <input type="number" id="txtVarLength" class="m-2 p-2" />
-      </div>
-      <div class="m-2 p-2">
-        <label for="txtNamingConvention" class="m-2 p-2">Naming convention</label>
-        <select id="txtnamingConvention" class="m-2 p-2">
-          <option>camelCase</option>
-          <option>PascalCase</option>
-          <option>snake_case</option>
-          <option>kebab-case</option>
-        </select>
-      </div>
-    </form>
+    <CriteriaPresenter
+      keyword={keyword}
+      keywordList={keywordList}
+      varType={varType}
+      onKeywordChange={handleKeywordChange}
+      onVarType={handleVarType}
+      onRemoveTag={handleRemoveTag}
+      onGenerate={handleGenerate}
+    />
   );
-
 }
