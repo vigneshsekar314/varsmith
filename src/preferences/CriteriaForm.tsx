@@ -2,7 +2,6 @@ import { createSignal } from "solid-js";
 import { CriteriaPresenter } from "./CriteriaPresenter";
 import { booleanPrefixes, booleanVarType, CasingOptions, noLimit, nonBooleanVarType, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen } from "../constants/criteriaConstants";
 import { combineWordsWithCasing, getCasingFromString } from "../utils/manipulate";
-import { show } from "../utils/show";
 import { getMinPrefixLength, PickRandomItem } from "../utils/pickItem";
 
 export interface TagListType {

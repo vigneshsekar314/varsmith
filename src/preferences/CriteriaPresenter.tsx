@@ -1,6 +1,6 @@
 import { Accessor, JSX, For } from "solid-js";
 import type { TagListType } from "./CriteriaForm";
-import { noLimit, numberToGenOptions, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
+import { uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
 
 interface CriteriaPresenterProps {
   keyword: Accessor<string>;
@@ -29,7 +29,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
   const numToGenerate = () => props.numToGenerate();
   const generatedNames = () => props.generatedNames();
 
-  const tagClass = "m-2 p-2 gap-6 flex border rounded-md bg-gray-300";
+  const tagClass = "ml-2 pl-2 mr-2 pr-2 mt-2 mb-1 gap-5 flex border rounded-md bg-gray-300";
 
   function getKeywordList() {
     if (keywordList().length == 0) return null;
@@ -83,9 +83,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
     <>
       <form novalidate>
         <div class="m-2 p-2 flex">
-          <label for="txtKeyword" class="m-2 p-2 min-w-md">Keywords to use</label>
+          <label for="txtKeyword" class="ml-2 mr-2 pl-2 pr-2 min-w-md font-sans">Keywords to use</label>
           <input type="text" id="txtKeyword" value={keyword()} oninput={(e) => props.onKeywordChange(e)}
-            class="m-2 p-2 border min-w-md" placeholder="press comma or space to add keywords"
+            class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add keywords"
           />
         </div>
         <div>
@@ -93,24 +93,24 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           {keywordList().length > 2 && <div class="m-2 p-2 min-w-2 max-w-164 bg-gray-200">Less is more, adding more keywords makes variable length bigger !!</div>}
         </div>
         <div class="m-2 p-2 flex">
-          <label for="selVarType" class="m-2 p-2 min-w-md">Variable type</label>
-          <select id="selVarType" class="m-2 p-2 border" value={varType()} onchange={props.onVarType}>
+          <label for="selVarType" class="ml-2 pl-2 mr-2 pr-2 min-w-md font-sans">Variable type</label>
+          <select id="selVarType" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={varType()} onchange={props.onVarType}>
             <For each={varTypes}>
               {(item) => <option>{item}</option>}
             </For>
           </select>
         </div>
         <div class="m-2 p-2 flex">
-          <label for="txtVarLength" class="m-2 p-2 min-w-md" >Variable Length</label>
-          <select id="txtVarLength" class="m-2 p-2 border" value={varLength()} onchange={props.onVarLenChange}>
+          <label for="txtVarLength" class="ml-2 pl-2 mr-2 pr-2 min-w-md" >Variable Length</label>
+          <select id="txtVarLength" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={varLength()} onchange={props.onVarLenChange}>
             <For each={varLengthOptions}>
               {(item) => <option>{item}</option>}
             </For>
           </select>
         </div>
         <div class="m-2 p-2 flex">
-          <label for="txtNamingConvention" class="m-2 p-2 min-w-md">Naming convention</label>
-          <select id="txtNamingConvention" class="m-2 p-2 border" value={namingConv()} onchange={props.onNamingConvChange}>
+          <label for="txtNamingConvention" class="ml-2 pl-2 mr-2 pr-2 min-w-md">Naming convention</label>
+          <select id="txtNamingConvention" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={namingConv()} onchange={props.onNamingConvChange}>
             <option>camelCase</option>
             <option>PascalCase</option>
             <option>snake_case</option>
@@ -119,9 +119,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
         </div>
         <div class="m-2 p-2 flex">
           <label for="selNumGenerate"
-            class="m-2 p-2 min-w-md">
+            class="ml-2 pl-2 mr-2 pr-2 min-w-md">
             Number of variable names to generate</label>
-          <select id="selNumGenerate" class="m-2 p-2 border" value={numToGenerate()} onchange={props.onNumToGenChange}>
+          <select id="selNumGenerate" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={numToGenerate()} onchange={props.onNumToGenChange}>
             <option>{uptoFive}</option>
             <option>{uptoTen}</option>
             <option>{uptoFifteen}</option>
