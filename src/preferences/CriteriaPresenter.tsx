@@ -1,6 +1,6 @@
 import { Accessor, JSX, For } from "solid-js";
 import type { TagListType } from "./CriteriaForm";
-import { sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen } from "../constants/criteriaConstants";
+import { noLimit, numberToGenOptions, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
 
 interface CriteriaPresenterProps {
   keyword: Accessor<string>;
@@ -95,16 +95,17 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
         <div class="m-2 p-2 flex">
           <label for="selVarType" class="m-2 p-2 min-w-md">Variable type</label>
           <select id="selVarType" class="m-2 p-2 border" value={varType()} onchange={props.onVarType}>
-            <option>non-boolean</option>
-            <option>boolean</option>
+            <For each={varTypes}>
+              {(item) => <option>{item}</option>}
+            </For>
           </select>
         </div>
         <div class="m-2 p-2 flex">
           <label for="txtVarLength" class="m-2 p-2 min-w-md" >Variable Length</label>
           <select id="txtVarLength" class="m-2 p-2 border" value={varLength()} onchange={props.onVarLenChange}>
-            <option>{twoToFive}</option>
-            <option>{sixToTwelve}</option>
-            <option>{thirteenToSixteen}</option>
+            <For each={varLengthOptions}>
+              {(item) => <option>{item}</option>}
+            </For>
           </select>
         </div>
         <div class="m-2 p-2 flex">

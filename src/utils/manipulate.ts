@@ -16,7 +16,7 @@ function combineWordsWithCasing(itemList: string[], casing: CasingOptions): stri
   switch (casing) {
     case CasingOptions.camelCase:
       if (itemList.length == 1) return itemList[0];
-      return itemList[0] + itemList.slice(1, itemList.length).map(x => capitalize(x)).join('');
+      return itemList[0].toLowerCase() + itemList.slice(1, itemList.length).map(x => capitalize(x)).join('');
     case CasingOptions.pascalCase:
       return itemList.map(x => capitalize(x)).join('');
     case CasingOptions.snakeCase:

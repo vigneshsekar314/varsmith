@@ -1,8 +1,9 @@
 import { createSignal } from "solid-js";
 import { CriteriaPresenter } from "./CriteriaPresenter";
-import { CasingOptions, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen } from "../constants/criteriaConstants";
-import { capitalize, combineWordsWithCasing, getCasingFromString } from "../utils/manipulate";
+import { booleanPrefixes, booleanVarType, CasingOptions, noLimit, nonBooleanVarType, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen } from "../constants/criteriaConstants";
+import { combineWordsWithCasing, getCasingFromString } from "../utils/manipulate";
 import { show } from "../utils/show";
+import { getMinPrefixLength, PickRandomItem } from "../utils/pickItem";
 
 export interface TagListType {
   id: string;
@@ -12,7 +13,7 @@ export interface TagListType {
 export function CriteriaForm() {
   const [keyword, setKeyword] = createSignal('');
   const [keywordList, setKeywordList] = createSignal<TagListType[]>([]);
-  const [varType, setVarType] = createSignal('non-boolean');
+  const [varType, setVarType] = createSignal(nonBooleanVarType);
   const [namingConv, setNamingConv] = createSignal('camelCase');
   const [varLength, setVarLength] = createSignal(twoToFive);
   const [numToGenerate, setNumToGenerate] = createSignal<string>(uptoFive);
@@ -20,7 +21,7 @@ export function CriteriaForm() {
 
   function handleVarType(e: Event & { currentTarget: HTMLSelectElement }) {
     e.preventDefault();
-    const selection = e.currentTarget.value || "non-boolean";
+    const selection = e.currentTarget.value || nonBooleanVarType;
     setVarType(selection);
   }
 
@@ -57,64 +58,75 @@ export function CriteriaForm() {
   function handleGenerate(e: Event & { currentTarget: HTMLButtonElement }) {
     e.preventDefault();
     const varNames: string[] = [];
+    const maxVariableLength = calculateVarLength(varLength());
+    const maxNumberToGenerate: number = calculateNumToGenerate(numToGenerate());
+    const includePrefix: boolean = varType() == booleanVarType;
     // Algorithm to generate variable names
     // 1. If variable is non-boolean, no need for prefix else add `is`, `has` or `should` as prefix
     // 2. Join the list of keywords using the casing specified i.e., camelCase, PascalCase, snake_case or kebab-case. Create a combination list with keywords starting with one keyword to all.
     // 3. Combine the result of 1st and 2nd step and restrict the length to the specified character limit. If it is not possible, show warning message saying keyword length exceeds character limit
     // 4. Generate as many combinations as possible till the variable limit specified.
     if (keywordList().length == 0) return;
-    let keyList = [...keywordList()]; // TODO: revisit this logic to include prefix
-    for (let j = 0; j < keyList.length; j++) {
-      const word = keyList[j];
-      if (word.item.length > calculateVarLength(varLength())) {
-        delete keyList[j];
+    let availableKeywordList = [];
+    for (let j = 0; j < keywordList().length; j++) {
+      const word = keywordList()[j];
+      if (word.item.length <= maxVariableLength) {
+        availableKeywordList.push(word);
       }
     }
     // show(keyList.map(x => x.item), "keyList");
-    const maxNumberToGenerate: number = calculateNumToGenerate(numToGenerate());
-    const prefixList = ["is", "has", "should"];
+    // const prefixList = ["is", "has", "should"];
     // for (let i = 0; i < maxNumberToGenerate; i++) {
     // let varName = '';
-    const prefix: string = varType() == "boolean" ? prefixList[Math.floor(Math.random() * prefixList.length)] : "";
-    const genWords = combineKeywords(keyList.map(x => x.item), calculateVarLength(varLength()), maxNumberToGenerate);
-    show(genWords, "genWords");
+    // const prefix: string = varType() == "boolean" ? prefixList[Math.floor(Math.random() * prefixList.length)] : "";
+    const prefix: string = includePrefix ? PickRandomItem(booleanPrefixes) : "";
+    const genWords = combineKeywords(availableKeywordList.map(x => x.item), maxVariableLength, maxNumberToGenerate, includePrefix);
     genWords.map(x => {
-      const fullWord = prefix + x;
-      if (!varNames.includes(fullWord)) {
-        varNames.push(fullWord);
+      if (!varNames.includes(x)) {
+        varNames.push(x);
       }
-      return fullWord;
+      return x;
     });
-
-    // const randKeyword = keyList[Math.floor(Math.random() * keyList.length)];
-    // if (!randKeyword) {
-    //   continue;
-    // }
-    // varName = prefix == "" ? randKeyword?.item : (prefix + capitalize(randKeyword?.item));
-    // if (!varNames.includes(varName)) {
-    //   varNames.push(varName);
-    // }
-    // }
     setGenVarNames(varNames);
   }
 
-  function combineKeywords(keyWordList: string[], maxLengthPerVariable: number, maxWordLimit: number): string[] {
+  function combineKeywords(keyWordList: string[], maxLengthPerVariable: number, maxWordLimit: number, includePrefix: boolean): string[] {
     const words: string[] = [];
     const doubles: string[][] = [];
     const triples: string[][] = [];
+    let minPrefixLength = 0;
+    if (includePrefix) {
+      minPrefixLength = getMinPrefixLength();
+    }
     for (let u = 0; u < keyWordList.length; u++) {
       const firstWord = keyWordList[u];
       const remainingWordLength = maxLengthPerVariable - (firstWord?.length || 0);
       for (let j = 0; j < keyWordList.length; j++) {
         if (j == u) continue;
         const wouldBePair = keyWordList[j];
-        if (wouldBePair && wouldBePair.length <= remainingWordLength) {
-          doubles.push([firstWord, wouldBePair]);
+        if (wouldBePair && ((!includePrefix && wouldBePair.length <= remainingWordLength) || (includePrefix && (wouldBePair.length + minPrefixLength) <= remainingWordLength))) {
+          if (includePrefix) {
+            const allowedPrefixLen = remainingWordLength - wouldBePair.length;
+            const allowedPrefixes = booleanPrefixes.filter(x => x.length <= allowedPrefixLen);
+            const prefixChosen: string = PickRandomItem(allowedPrefixes);
+            doubles.push([prefixChosen, firstWord, wouldBePair]);
+          }
+          else {
+            doubles.push([firstWord, wouldBePair]);
+          }
           for (let k = 0; k < keyWordList.length; k++) {
             if (k == j || k == u) continue;
             const wouldBeTriples = keyWordList[k];
-            if (wouldBeTriples && wouldBeTriples.length + wouldBePair.length + firstWord.length <= maxLengthPerVariable) {
-              triples.push([firstWord, wouldBePair, wouldBeTriples]);
+            if (wouldBeTriples && ((!includePrefix && ((wouldBeTriples.length + wouldBePair.length + firstWord.length) <= maxLengthPerVariable)) || (includePrefix && (minPrefixLength + wouldBeTriples.length + wouldBePair.length + firstWord.length) <= maxLengthPerVariable))) {
+              if (includePrefix) {
+                const allowedPrefixLen = (maxLengthPerVariable - (minPrefixLength + wouldBeTriples.length + wouldBePair.length + firstWord.length));
+                const allowedPrefixes = booleanPrefixes.filter(x => x.length <= allowedPrefixLen);
+                const prefixChosen: string = PickRandomItem(allowedPrefixes);
+                triples.push([prefixChosen, firstWord, wouldBePair, wouldBeTriples]);
+              }
+              else {
+                triples.push([firstWord, wouldBePair, wouldBeTriples]);
+              }
             }
           }
         }
@@ -150,6 +162,8 @@ export function CriteriaForm() {
         return 12;
       case thirteenToSixteen:
         return 16;
+      case noLimit:
+        return 1000;
       default:
         throw new Error("Variable length option not found in the list");
     }
