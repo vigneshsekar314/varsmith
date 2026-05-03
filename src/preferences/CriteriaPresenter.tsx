@@ -1,6 +1,7 @@
 import { Accessor, JSX, For } from "solid-js";
 import type { TagListType } from "./CriteriaForm";
 import { uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
+import { GeneratedVars } from "./GeneratedVars";
 
 interface CriteriaPresenterProps {
   keyword: Accessor<string>;
@@ -56,28 +57,6 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
 
   }
 
-  function displayGeneratedNames(): JSX.Element {
-    return (
-      <div>
-        {
-          <For each={generatedNames()}>
-            {(item) => {
-              return (
-                <div class="m-2 p-2">
-                  <p>
-                    {item}
-                  </p>
-                </div>
-              );
-            }}
-          </For>
-        }
-      </div>
-    );
-  }
-
-
-
 
   return (
     <>
@@ -127,14 +106,14 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
             <option>{uptoFifteen}</option>
           </select>
         </div>
-        <div class="m-2 p-2">
+        <div class="mt-4 ml-2 mr-2 mb-2 p-2 flex justify-center">
           <button class="m-2 p-2 border bg-blue-300 rounded-md" onclick={props.onGenerate}>
             Generate
           </button>
         </div>
       </form >
       <div>
-        {displayGeneratedNames()}
+        <GeneratedVars generatedVars={generatedNames} />
       </div>
     </>
   );
