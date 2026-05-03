@@ -1,7 +1,8 @@
-import { Accessor, JSX, For } from "solid-js";
+import { Accessor, For } from "solid-js";
 import type { TagListType } from "./CriteriaForm";
 import { uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
+import { KeywordList } from "./KeywordList";
 
 interface CriteriaPresenterProps {
   keyword: Accessor<string>;
@@ -30,34 +31,6 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
   const numToGenerate = () => props.numToGenerate();
   const generatedNames = () => props.generatedNames();
 
-  const tagClass = "ml-2 pl-2 mr-2 pr-2 mt-2 mb-1 gap-5 flex border rounded-md bg-gray-300";
-
-  function getKeywordList() {
-    if (keywordList().length == 0) return null;
-
-    return (
-      <div class="m-2 p-2 flex">
-        <p class="m-2 p-2 min-w-md">
-          Keywords List
-        </p>
-        <div>
-          <For each={keywordList()} fallback={<div></div>}>
-            {(item) =>
-              <div class={tagClass}>
-                <p>
-                  {item.item}
-                </p>
-                <button class="pl-2 pr-2 ml-auto" onclick={(e) => props.onRemoveTag(e, item.id)}>
-                  x
-                </button>
-              </div >}
-          </For>
-        </div>
-      </div>);
-
-  }
-
-
   return (
     <>
       <form novalidate>
@@ -67,10 +40,8 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add keywords"
           />
         </div>
-        <div>
-          {getKeywordList()}
-          {keywordList().length > 2 && <div class="m-2 p-2 min-w-2 max-w-164 bg-gray-200">Less is more, adding more keywords makes variable length bigger !!</div>}
-        </div>
+        {keywordList().length != 0 &&
+          <KeywordList keywordList={keywordList} onRemoveTag={props.onRemoveTag} />}
         <div class="m-2 p-2 flex">
           <label for="selVarType" class="ml-2 pl-2 mr-2 pr-2 min-w-md font-sans">Variable type</label>
           <select id="selVarType" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={varType()} onchange={props.onVarType}>
