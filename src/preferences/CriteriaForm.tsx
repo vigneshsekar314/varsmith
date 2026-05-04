@@ -69,23 +69,9 @@ export function CriteriaForm() {
     setActionWord(actionWord);
   }
 
-  /**
-  * Handles changes in action word input field
-  * @param e - event object for input field change
-  */
-  function handleActionWordListChange(e: Event & { currentTarget: HTMLInputElement }) {
-  }
-
   function handleRemoveActionList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
     e.preventDefault();
     setActionWordList((prev) => prev.filter(x => x.id != id));
-  }
-
-  /**
-  * Handles changes in low context input field
-  * @param e - event object for input field change
-  */
-  function handleLowContextListChange(e: Event & { currentTarget: HTMLInputElement }) {
   }
 
   function handleRemoveLowContextList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
@@ -93,23 +79,9 @@ export function CriteriaForm() {
     setLowContextList((prev) => prev.filter(x => x.id != id));
   }
 
-  /**
-  * Handles changes in high context input field
-  * @param e - event object for input field change
-  */
-  function handleHighContextListChange(e: Event & { currentTarget: HTMLInputElement }) {
-  }
-
   function handleRemoveHighContextList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
     e.preventDefault();
     setHighContextList((prev) => prev.filter(x => x.id != id));
-  }
-
-  /**
-  * Handles changes in prefix word input field
-  * @param e - event object for input field change
-  */
-  function handlePrefixWordListChange(e: Event & { currentTarget: HTMLInputElement }) {
   }
 
   function handleRemovePrefixList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
@@ -334,7 +306,7 @@ export function CriteriaForm() {
 
   return (
     <CriteriaPresenter
-      keywordList={keywordList}
+      // keywordList={keywordList}
       actionWord={actionWord}
       actionWordList={actionWordList}
       lowContextWord={lowContext}
@@ -344,16 +316,16 @@ export function CriteriaForm() {
       prefixWord={prefixWord}
       prefixWordList={prefixWordList}
       onActionWordChange={handleActionWordChange}
-      onActionWordListChange={handlePrefixWordListChange}
+      // onActionWordListChange={handlePrefixWordListChange}
       onRemoveActionList={handleRemoveActionList}
       onLowContextChange={handleLowContextChange}
-      onLowContextListChange={handleLowContextListChange}
+      // onLowContextListChange={handleLowContextListChange}
       onRemoveLowContextList={handleRemoveLowContextList}
       onHighContextChange={handleHighContextChange}
-      onHighContextListChange={handleHighContextListChange}
+      // onHighContextListChange={handleHighContextListChange}
       onRemoveHighContextList={handleRemoveHighContextList}
       onPrefixWordChange={handlePrefixWordChange}
-      onPrefixWordListChange={handlePrefixWordListChange}
+      // onPrefixWordListChange={handlePrefixWordListChange}
       onRemovePrefixList={handleRemovePrefixList}
       // varType={varType}
       varLength={varLength}
