@@ -3,6 +3,7 @@ import type { TagListType } from "./CriteriaForm";
 import { uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
 import { KeywordList } from "./KeywordList";
+import { CasingOptions } from "../constants/criteriaConstants";
 
 interface CriteriaPresenterProps {
   keyword: Accessor<string>;
@@ -61,10 +62,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
         <div class="m-2 p-2 flex">
           <label for="txtNamingConvention" class="ml-2 pl-2 mr-2 pr-2 min-w-md">Naming convention</label>
           <select id="txtNamingConvention" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={namingConv()} onchange={props.onNamingConvChange}>
-            <option>camelCase</option>
-            <option>PascalCase</option>
-            <option>snake_case</option>
-            <option>kebab-case</option>
+            <For each={Object.values(CasingOptions)}>
+              {(casing) => <option>{casing}</option>}
+            </For>
           </select>
         </div>
         <div class="m-2 p-2 flex">
