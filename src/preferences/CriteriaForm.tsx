@@ -4,17 +4,26 @@ import { booleanPrefixes, booleanVarType, CasingOptions, noLimit, nonBooleanVarT
 import { combineWordsWithCasing, getCasingFromString } from "../utils/manipulate";
 import { getMinPrefixLength, PickRandomItem } from "../utils/pickItem";
 
-export interface TagListType {
+export interface WordListType {
   id: string;
   item: string;
 }
 
+
 export function CriteriaForm() {
-  const [keyword, setKeyword] = createSignal('');
-  const [keywordList, setKeywordList] = createSignal<TagListType[]>([]);
-  const [varType, setVarType] = createSignal(nonBooleanVarType);
-  const [namingConv, setNamingConv] = createSignal('camelCase');
-  const [varLength, setVarLength] = createSignal(twoToFive);
+  const [actionWord, setActionWord] = createSignal<string>('');
+  const [actionWordList, setActionWordList] = createSignal<WordListType[]>([]);
+  const [highContext, setHighContext] = createSignal<string>('');
+  const [highContextList, setHighContextList] = createSignal<WordListType[]>([]);
+  const [lowContext, setLowContext] = createSignal<string>('');
+  const [lowContextList, setLowContextList] = createSignal<WordListType[]>([]);
+  const [prefixWord, setPrefixWord] = createSignal<string>('');
+  const [prefixWordList, setPrefixWordList] = createSignal<WordListType[]>([]);
+  const [keyword, setKeyword] = createSignal<string>('');
+  const [keywordList, setKeywordList] = createSignal<WordListType[]>([]);
+  const [varType, setVarType] = createSignal<string>(nonBooleanVarType);
+  const [namingConv, setNamingConv] = createSignal<string>(CasingOptions.camelCase);
+  const [varLength, setVarLength] = createSignal<string>(sixToTwelve);
   const [numToGenerate, setNumToGenerate] = createSignal<string>(uptoFive);
   const [genVarNames, setGenVarNames] = createSignal<string[]>([]);
 
@@ -38,6 +47,134 @@ export function CriteriaForm() {
       return;
     }
     setKeyword(keyword);
+  }
+
+  /**
+  * Handles changes in Action word input field
+  * @param e - event object for input field change
+  */
+  function handleActionWordChange(e: Event & { currentTarget: HTMLInputElement }) {
+    e.preventDefault();
+    const actionWord = e.currentTarget?.value;
+    if (actionWord == ',' || actionWord == ' ') {
+      setActionWord('');
+      return;
+    }
+    if (actionWord != null && (actionWord.endsWith(',') || actionWord.endsWith(' '))) {
+      const commaTrimmed = actionWord.substring(0, actionWord.length - 1);
+      setActionWordList((prev) => [...prev, { id: crypto.randomUUID(), item: commaTrimmed }]);
+      setActionWord('');
+      return;
+    }
+    setActionWord(actionWord);
+  }
+
+  /**
+  * Handles changes in action word input field
+  * @param e - event object for input field change
+  */
+  function handleActionWordListChange(e: Event & { currentTarget: HTMLInputElement }) {
+  }
+
+  function handleRemoveActionList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
+    e.preventDefault();
+    setActionWordList((prev) => prev.filter(x => x.id != id));
+  }
+
+  /**
+  * Handles changes in low context input field
+  * @param e - event object for input field change
+  */
+  function handleLowContextListChange(e: Event & { currentTarget: HTMLInputElement }) {
+  }
+
+  function handleRemoveLowContextList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
+    e.preventDefault();
+    setLowContextList((prev) => prev.filter(x => x.id != id));
+  }
+
+  /**
+  * Handles changes in high context input field
+  * @param e - event object for input field change
+  */
+  function handleHighContextListChange(e: Event & { currentTarget: HTMLInputElement }) {
+  }
+
+  function handleRemoveHighContextList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
+    e.preventDefault();
+    setHighContextList((prev) => prev.filter(x => x.id != id));
+  }
+
+  /**
+  * Handles changes in prefix word input field
+  * @param e - event object for input field change
+  */
+  function handlePrefixWordListChange(e: Event & { currentTarget: HTMLInputElement }) {
+  }
+
+  function handleRemovePrefixList(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
+    e.preventDefault();
+    setPrefixWordList((prev) => prev.filter(x => x.id != id));
+  }
+
+  /**
+  * Handles changes in High Context input field
+  * @param e - event object for input field change
+  */
+  function handleHighContextChange(e: Event & { currentTarget: HTMLInputElement }) {
+    e.preventDefault();
+    const highContextWord = e.currentTarget?.value;
+    if (highContextWord == ',' || highContextWord == ' ') {
+      setHighContext('');
+      return;
+    }
+    if (highContextWord != null && (highContextWord.endsWith(',') || highContextWord.endsWith(' '))) {
+      const commaTrimmed = highContextWord.substring(0, highContextWord.length - 1);
+      setHighContextList((prev) => [...prev, { id: crypto.randomUUID(), item: commaTrimmed }]);
+      setHighContext('');
+      return;
+    }
+    setHighContext(highContextWord);
+  }
+
+  /**
+  * Handles changes in Low Context input field
+  * @param e - event object for input field change
+  */
+  function handleLowContextChange(e: Event & { currentTarget: HTMLInputElement }) {
+    e.preventDefault();
+    const lowContextWord = e.currentTarget?.value;
+    if (lowContextWord == ',' || lowContextWord == ' ') {
+      setLowContext('');
+      return;
+    }
+    if (lowContextWord != null && (lowContextWord.endsWith(',') || lowContextWord.endsWith(' '))) {
+      const commaTrimmed = lowContextWord.substring(0, lowContextWord.length - 1);
+      setLowContextList((prev) => [...prev, { id: crypto.randomUUID(), item: commaTrimmed }]);
+      setLowContext('');
+      return;
+    }
+    setLowContext(lowContextWord);
+  }
+
+  /**
+  * Handles changes in prefix input field
+  * @param e - event object for input field change
+  */
+  function handlePrefixWordChange(e: Event & { currentTarget: HTMLInputElement }) {
+    e.preventDefault();
+    const prefixWord = e.currentTarget?.value;
+    if (prefixWord == ',' || prefixWord == ' ') {
+      setPrefixWord('');
+      return;
+    }
+    if (prefixWord != null && (prefixWord.endsWith(',') || prefixWord.endsWith(' '))) {
+      const commaTrimmed = prefixWord.substring(0, prefixWord.length - 1);
+      setPrefixWordList((prev) => [...prev, { id: crypto.randomUUID(), item: commaTrimmed }]);
+      setPrefixWord('');
+      return;
+    }
+    setPrefixWord(prefixWord);
   }
 
   /**
@@ -197,17 +334,36 @@ export function CriteriaForm() {
 
   return (
     <CriteriaPresenter
-      keyword={keyword}
       keywordList={keywordList}
-      varType={varType}
+      actionWord={actionWord}
+      actionWordList={actionWordList}
+      lowContextWord={lowContext}
+      lowContextList={lowContextList}
+      highContextWord={highContext}
+      highContextList={highContextList}
+      prefixWord={prefixWord}
+      prefixWordList={prefixWordList}
+      onActionWordChange={handleActionWordChange}
+      onActionWordListChange={handlePrefixWordListChange}
+      onRemoveActionList={handleRemoveActionList}
+      onLowContextChange={handleLowContextChange}
+      onLowContextListChange={handleLowContextListChange}
+      onRemoveLowContextList={handleRemoveLowContextList}
+      onHighContextChange={handleHighContextChange}
+      onHighContextListChange={handleHighContextListChange}
+      onRemoveHighContextList={handleRemoveHighContextList}
+      onPrefixWordChange={handlePrefixWordChange}
+      onPrefixWordListChange={handlePrefixWordListChange}
+      onRemovePrefixList={handleRemovePrefixList}
+      // varType={varType}
       varLength={varLength}
       namingConv={namingConv}
       numToGenerate={numToGenerate}
       generatedNames={genVarNames}
       onKeywordChange={handleKeywordChange}
-      onVarType={handleVarType}
+      // onVarType={handleVarType}
       onVarLenChange={handleVarLenChange}
-      onRemoveTag={handleRemoveTag}
+      // onRemoveTag={handleRemoveTag}
       onGenerate={handleGenerate}
       onNamingConvChange={handleNamingConvChange}
       onNumToGenChange={handleNumToGenChange}
