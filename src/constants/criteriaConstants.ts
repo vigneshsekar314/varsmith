@@ -11,7 +11,7 @@ const uptoFive = "upto 5";
 const uptoTen = "upto 10";
 const uptoFifteen = "upto 15";
 
-const numberToGenOptions = [uptoFive, uptoTen, uptoFifteen, noLimit];
+const numberToGenOptions = [uptoFive, uptoTen, uptoFifteen];
 
 enum CasingOptions {
   camelCase = "camelCase",

@@ -1,6 +1,6 @@
 import { Accessor, For } from "solid-js";
 import type { WordListType } from "./CriteriaForm";
-import { uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
+import { numberToGenOptions, uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
 import { KeywordList } from "./KeywordList";
 import { CasingOptions } from "../constants/criteriaConstants";
@@ -117,9 +117,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
             class="ml-2 pl-2 mr-2 pr-2 min-w-md">
             Number of variable names to generate</label>
           <select id="selNumGenerate" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={numToGenerate()} onchange={props.onNumToGenChange}>
-            <option>{uptoFive}</option>
-            <option>{uptoTen}</option>
-            <option>{uptoFifteen}</option>
+            <For each={numberToGenOptions}>
+              {(item) => <option>{item}</option>}
+            </For>
           </select>
         </div>
         <div class="mt-4 ml-2 mr-2 mb-2 p-2 flex justify-center">
