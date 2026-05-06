@@ -26,4 +26,12 @@ const nonBooleanVarType = "non-boolean";
 const booleanVarType = "boolean";
 const varTypes = [booleanVarType, nonBooleanVarType];
 
-export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, booleanPrefixes, varTypes, numberToGenOptions, nonBooleanVarType, booleanVarType, varLengthOptions };
+const booleanPrefixList = ["should", "is", "do", "does", "has"];
+const otherPrefixList: string[] = [];
+const actionWordsList: string[] = [];
+const highContextList: string[] = [];
+const lowContextList: string[] = [];
+
+const prefixPortalTitle = "Prefix";
+
+export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, booleanPrefixes, varTypes, numberToGenOptions, nonBooleanVarType, booleanVarType, varLengthOptions, prefixPortalTitle, booleanPrefixList, otherPrefixList, actionWordsList, highContextList, lowContextList };

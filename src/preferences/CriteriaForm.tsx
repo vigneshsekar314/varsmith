@@ -19,35 +19,12 @@ export function CriteriaForm() {
   const [lowContextList, setLowContextList] = createSignal<WordListType[]>([]);
   const [prefixWord, setPrefixWord] = createSignal<string>('');
   const [prefixWordList, setPrefixWordList] = createSignal<WordListType[]>([]);
-  const [keyword, setKeyword] = createSignal<string>('');
   const [keywordList, setKeywordList] = createSignal<WordListType[]>([]);
-  const [varType, setVarType] = createSignal<string>(nonBooleanVarType);
   const [namingConv, setNamingConv] = createSignal<string>(CasingOptions.camelCase);
   const [varLength, setVarLength] = createSignal<string>(sixToTwelve);
   const [numToGenerate, setNumToGenerate] = createSignal<string>(uptoFive);
   const [genVarNames, setGenVarNames] = createSignal<string[]>([]);
 
-  function handleVarType(e: Event & { currentTarget: HTMLSelectElement }) {
-    e.preventDefault();
-    const selection = e.currentTarget.value || nonBooleanVarType;
-    setVarType(selection);
-  }
-
-  function handleKeywordChange(e: Event & { currentTarget: HTMLInputElement }) {
-    e.preventDefault();
-    const keyword = e.currentTarget?.value;
-    if (keyword == ',' || keyword == ' ') {
-      setKeyword('');
-      return;
-    }
-    if (keyword != null && (keyword.endsWith(',') || keyword.endsWith(' '))) {
-      const commaTrimmed = keyword.substring(0, keyword.length - 1);
-      setKeywordList((prev) => [...prev, { id: crypto.randomUUID(), item: commaTrimmed }]);
-      setKeyword('');
-      return;
-    }
-    setKeyword(keyword);
-  }
 
   /**
   * Handles changes in Action word input field
@@ -306,7 +283,6 @@ export function CriteriaForm() {
 
   return (
     <CriteriaPresenter
-      // keywordList={keywordList}
       actionWord={actionWord}
       actionWordList={actionWordList}
       lowContextWord={lowContext}
@@ -316,26 +292,18 @@ export function CriteriaForm() {
       prefixWord={prefixWord}
       prefixWordList={prefixWordList}
       onActionWordChange={handleActionWordChange}
-      // onActionWordListChange={handlePrefixWordListChange}
       onRemoveActionList={handleRemoveActionList}
       onLowContextChange={handleLowContextChange}
-      // onLowContextListChange={handleLowContextListChange}
       onRemoveLowContextList={handleRemoveLowContextList}
       onHighContextChange={handleHighContextChange}
-      // onHighContextListChange={handleHighContextListChange}
       onRemoveHighContextList={handleRemoveHighContextList}
       onPrefixWordChange={handlePrefixWordChange}
-      // onPrefixWordListChange={handlePrefixWordListChange}
       onRemovePrefixList={handleRemovePrefixList}
-      // varType={varType}
       varLength={varLength}
       namingConv={namingConv}
       numToGenerate={numToGenerate}
       generatedNames={genVarNames}
-      onKeywordChange={handleKeywordChange}
-      // onVarType={handleVarType}
       onVarLenChange={handleVarLenChange}
-      // onRemoveTag={handleRemoveTag}
       onGenerate={handleGenerate}
       onNamingConvChange={handleNamingConvChange}
       onNumToGenChange={handleNumToGenChange}

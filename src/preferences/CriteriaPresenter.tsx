@@ -1,10 +1,12 @@
-import { Accessor, For } from "solid-js";
+import { Accessor, createSignal, For } from "solid-js";
+import { Portal } from "solid-js/web";
 import type { WordListType } from "./CriteriaForm";
-import { numberToGenOptions, uptoFifteen, uptoFive, uptoTen, varLengthOptions, varTypes } from "../constants/criteriaConstants";
+import { booleanPrefixes, booleanPrefixList, numberToGenOptions, otherPrefixList, prefixPortalTitle, varLengthOptions, } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
 import { KeywordList } from "./KeywordList";
 import { CasingOptions } from "../constants/criteriaConstants";
 import { PickButton } from "../common/PickButton";
+import { Show } from "solid-js";
 
 interface CriteriaPresenterProps {
   actionWord: Accessor<string>;
@@ -16,26 +18,17 @@ interface CriteriaPresenterProps {
   prefixWord: Accessor<string>;
   prefixWordList: Accessor<WordListType[]>;
   onActionWordChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
-  // onActionWordListChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
   onRemoveActionList: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
   onHighContextChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
-  // onHighContextListChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
   onRemoveHighContextList: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
   onLowContextChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
-  // onLowContextListChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
   onRemoveLowContextList: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
   onPrefixWordChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
-  // onPrefixWordListChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
   onRemovePrefixList: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
-  // keywordList: Accessor<WordListType[]>;
-  // varType: Accessor<string>;
   varLength: Accessor<string>;
   namingConv: Accessor<string>;
   numToGenerate: Accessor<string>;
   generatedNames: Accessor<string[]>;
-  onKeywordChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
-  // onVarType: (e: Event & { currentTarget: HTMLSelectElement }) => void;
-  // onRemoveTag: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
   onVarLenChange: (e: Event & { currentTarget: HTMLSelectElement }) => void;
   onGenerate: (e: Event & { currentTarget: HTMLButtonElement }) => void;
   onNamingConvChange: (e: Event & { currentTarget: HTMLSelectElement }) => void;
@@ -52,22 +45,27 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
   const lowContextList = () => props.lowContextList();
   const prefixWord = () => props.prefixWord();
   const prefixWordList = () => props.prefixWordList();
-  // const keywordList = () => props.keywordList();
-  // const varType = () => props.varType();
   const varLength = () => props.varLength();
   const namingConv = () => props.namingConv();
   const numToGenerate = () => props.numToGenerate();
   const generatedNames = () => props.generatedNames();
 
+  const [isSidebarOpen, setIsSidebarOpen] = createSignal(false);
+  const [portalTitle, setPortalTitle] = createSignal("");
+
+
   return (
-    <>
+    <div id="criteriaEntry" >
       <form novalidate>
         <div class="m-2 p-2 flex">
           <label for="txtPrefixWords" class="ml-2 mr-2 pl-2 pr-2 min-w-md font-sans">Prefix Words</label>
           <input type="text" id="txtPrefixWords" value={prefixWord()} oninput={props.onPrefixWordChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
-          <PickButton buttonName="Pick" onClick={() => { }} />
+          <PickButton buttonName="Pick" onClick={() => {
+            setPortalTitle(prefixPortalTitle);
+            setIsSidebarOpen(true)
+          }} />
         </div>
         {prefixWordList().length != 0 &&
           <KeywordList labelName="Prefix word list" keywordList={prefixWordList} onRemoveTag={props.onRemovePrefixList} />}
@@ -129,6 +127,45 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
         </div>
       </form >
       {(generatedNames() && generatedNames().length != 0) && <GeneratedVars generatedVars={generatedNames} />}
-    </>
+      <Show when={isSidebarOpen()}>
+        <Portal>
+          <div class="m-4 p-4 fixed top-0 right-0 w-200 h-330 bg-gray-300 border rounded-lg z-40">
+            <div>
+              Select {portalTitle()} words
+            </div>
+            <Show when={portalTitle() == prefixPortalTitle}>
+              <div class="m-1 p-1 flex flex-col">
+                <div>
+                  <div>
+                    <p>
+                      Boolean
+                    </p>
+                    <For each={booleanPrefixList}>
+                      {(prefixItem) =>
+                        <div>
+                          <input type="checkbox" class="mr-4 pr-4" />
+                          {prefixItem}
+                        </div>}
+                    </For>
+                  </div>
+                  <div>
+                    <p>Others</p>
+                    <For each={otherPrefixList}>
+                      {(otherPrefixItem) =>
+                        <div>
+                        </div>}
+                    </For>
+                  </div>
+                </div>
+
+                <div>
+                  <input type="checkbox" />
+                </div>
+              </div>
+            </Show>
+          </div>
+        </Portal>
+      </Show>
+    </div >
   );
 }
