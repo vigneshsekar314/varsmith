@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { CriteriaPresenter } from "./CriteriaPresenter";
-import { booleanPrefixes, booleanVarType, CasingOptions, noLimit, nonBooleanVarType, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen } from "../constants/criteriaConstants";
+import { CasingOptions, noLimit, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen } from "../constants/criteriaConstants";
 import { combineWordsWithCasing, getCasingFromString } from "../utils/manipulate";
-import { fetchWordsList, fetchWordsWithinLength, getMinPrefixLength, pickRandomFromAccessor, pickRandomItem } from "../utils/pickItem";
+import { fetchWordsList, fetchWordsWithinLength, pickRandomFromAccessor } from "../utils/pickItem";
 
 export interface WordListType {
   id: string;
@@ -178,70 +178,6 @@ export function CriteriaForm() {
       }
     }
     setGenVarNames(generatedWordList);
-  }
-
-  function combineKeywords(keyWordList: string[], maxLengthPerVariable: number, maxWordLimit: number, includePrefix: boolean): string[] {
-    const words: string[] = [];
-    const doubles: string[][] = [];
-    const triples: string[][] = [];
-    let minPrefixLength = 0;
-    if (includePrefix) {
-      minPrefixLength = getMinPrefixLength();
-    }
-    for (let u = 0; u < keyWordList.length; u++) {
-      const firstWord = keyWordList[u];
-      const remainingWordLength = maxLengthPerVariable - (firstWord?.length || 0);
-      for (let j = 0; j < keyWordList.length; j++) {
-        if (j == u) continue;
-        const wouldBePair = keyWordList[j];
-        if (wouldBePair && ((!includePrefix && wouldBePair.length <= remainingWordLength) || (includePrefix && (wouldBePair.length + minPrefixLength) <= remainingWordLength))) {
-          if (includePrefix) {
-            const allowedPrefixLen = remainingWordLength - wouldBePair.length;
-            const allowedPrefixes = booleanPrefixes.filter(x => x.length <= allowedPrefixLen);
-            const prefixChosen: string = pickRandomItem(allowedPrefixes);
-            doubles.push([prefixChosen, firstWord, wouldBePair]);
-          }
-          else {
-            doubles.push([firstWord, wouldBePair]);
-          }
-          for (let k = 0; k < keyWordList.length; k++) {
-            if (k == j || k == u) continue;
-            const wouldBeTriples = keyWordList[k];
-            if (wouldBeTriples && ((!includePrefix && ((wouldBeTriples.length + wouldBePair.length + firstWord.length) <= maxLengthPerVariable)) || (includePrefix && (minPrefixLength + wouldBeTriples.length + wouldBePair.length + firstWord.length) <= maxLengthPerVariable))) {
-              if (includePrefix) {
-                const allowedPrefixLen = (maxLengthPerVariable - (minPrefixLength + wouldBeTriples.length + wouldBePair.length + firstWord.length));
-                const allowedPrefixes = booleanPrefixes.filter(x => x.length <= allowedPrefixLen);
-                const prefixChosen: string = pickRandomItem(allowedPrefixes);
-                triples.push([prefixChosen, firstWord, wouldBePair, wouldBeTriples]);
-              }
-              else {
-                triples.push([firstWord, wouldBePair, wouldBeTriples]);
-              }
-            }
-          }
-        }
-      }
-    }
-    const casingOpt: CasingOptions = getCasingFromString(namingConv());
-    if (triples.length > 0) {
-      for (let q = 0; q < triples.length; q++) {
-        if (words.length >= maxWordLimit) {
-          break;
-        }
-        const combinedWord = combineWordsWithCasing([...triples[q]], casingOpt);
-        words.push(combinedWord);
-      }
-    }
-    if (doubles.length > 0) {
-      for (let g = 0; g < doubles.length; g++) {
-        if (words.length >= maxWordLimit) {
-          break;
-        }
-        const combinedWord = combineWordsWithCasing([...doubles[g]], casingOpt);
-        words.push(combinedWord);
-      }
-    }
-    return words;
   }
 
   function calculateVarLength(varLengthStr: string): number {
