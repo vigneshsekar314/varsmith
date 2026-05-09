@@ -64,7 +64,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           />
           <PickButton buttonName="Pick" onClick={() => {
             setPortalTitle(prefixPortalTitle);
-            setIsSidebarOpen(true)
+            setIsSidebarOpen((prev) => !prev)
           }} />
         </div>
         {prefixWordList().length != 0 &&
@@ -129,7 +129,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
       {(generatedNames() && generatedNames().length != 0) && <GeneratedVars generatedVars={generatedNames} />}
       <Show when={isSidebarOpen()}>
         <Portal>
-          <div class="m-4 p-4 fixed top-0 right-0 w-200 h-330 bg-gray-300 border rounded-lg z-40">
+          <div class="m-4 p-4 fixed top-30 right-0 w-200 h-230 bg-gray-300 border rounded-lg z-40">
             <div>
               Select {portalTitle()} words
             </div>
@@ -148,18 +148,15 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
                         </div>}
                     </For>
                   </div>
-                  <div>
+                  <div class="pt-2 mt-2">
                     <p>Others</p>
                     <For each={otherPrefixList}>
                       {(otherPrefixItem) =>
                         <div>
+                          <input type="checkbox" />
                         </div>}
                     </For>
                   </div>
-                </div>
-
-                <div>
-                  <input type="checkbox" />
                 </div>
               </div>
             </Show>

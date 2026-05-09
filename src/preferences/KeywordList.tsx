@@ -33,9 +33,6 @@ function KeywordList(props: KeywordListProps) {
           </For>
         </div>
       </div>
-      {
-        keywordList().length > 2 && <div class="m-4 p-4 min-w-2 max-w-164 bg-gray-200 border rounded-sm">Less is more, adding more keywords makes variable length bigger !!</div>
-      }
     </div>
   );
 }
