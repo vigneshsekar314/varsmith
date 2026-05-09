@@ -62,7 +62,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           <input type="text" id="txtPrefixWords" value={prefixWord()} oninput={props.onPrefixWordChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
-          <PickButton buttonName="Pick" onClick={() => {
+          <PickButton buttonName={(isSidebarOpen() ? "Close" : "Pick")} onClick={() => {
             setPortalTitle(prefixPortalTitle);
             setIsSidebarOpen((prev) => !prev)
           }} />
