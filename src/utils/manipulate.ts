@@ -6,7 +6,7 @@ function capitalize(s: string) {
   return s[0].toUpperCase() + s.slice(1, s.length);
 }
 
-/*
+/**
 * combine a list of words with the specified casing
 * @param itemList - words list to combine into a single word 
 * @param casing - type of casing to be used when combining words

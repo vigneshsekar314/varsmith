@@ -2,7 +2,7 @@ import { createSignal } from "solid-js";
 import { CriteriaPresenter } from "./CriteriaPresenter";
 import { booleanPrefixes, booleanVarType, CasingOptions, noLimit, nonBooleanVarType, sixToTwelve, thirteenToSixteen, twoToFive, uptoFifteen, uptoFive, uptoTen } from "../constants/criteriaConstants";
 import { combineWordsWithCasing, getCasingFromString } from "../utils/manipulate";
-import { fetchWordsWithinLength, getMinPrefixLength, nullRemove, pickRandomFromAccessor, pickRandomItem } from "../utils/pickItem";
+import { fetchWordsList, fetchWordsWithinLength, getMinPrefixLength, pickRandomFromAccessor, pickRandomItem } from "../utils/pickItem";
 
 export interface WordListType {
   id: string;
@@ -19,7 +19,6 @@ export function CriteriaForm() {
   const [lowContextList, setLowContextList] = createSignal<WordListType[]>([]);
   const [prefixWord, setPrefixWord] = createSignal<string>('');
   const [prefixWordList, setPrefixWordList] = createSignal<WordListType[]>([]);
-  // const [keywordList, setKeywordList] = createSignal<WordListType[]>([]);
   const [namingConv, setNamingConv] = createSignal<string>(CasingOptions.camelCase);
   const [varLength, setVarLength] = createSignal<string>(sixToTwelve);
   const [numToGenerate, setNumToGenerate] = createSignal<string>(uptoFive);
@@ -126,55 +125,6 @@ export function CriteriaForm() {
     setPrefixWord(prefixWord);
   }
 
-  // /**
-  // * Removes a tag from the tag list
-  // * @param e - Button click event
-  // * @param id - id of the tag to be removed
-  // */
-  // function handleRemoveTag(e: Event & { currentTarget: HTMLButtonElement }, id: string) {
-  //   e.preventDefault();
-  //   setKeywordList((prev) => prev.filter((item) => item.id != id));
-  // }
-
-  /**
-  * Generate variable names based on criteria selected
-  * @param e - Button click event
-  */
-  // function handleGenerate(e: Event & { currentTarget: HTMLButtonElement }) {
-  //   e.preventDefault();
-  //   const varNames: string[] = [];
-  //   const maxVariableLength = calculateVarLength(varLength());
-  //   const maxNumberToGenerate: number = calculateNumToGenerate(numToGenerate());
-  //   const includePrefix: boolean = varType() == booleanVarType;
-  //   // Algorithm to generate variable names
-  //   // 1. If variable is non-boolean, no need for prefix else add `is`, `has` or `should` as prefix
-  //   // 2. Join the list of keywords using the casing specified i.e., camelCase, PascalCase, snake_case or kebab-case. Create a combination list with keywords starting with one keyword to all.
-  //   // 3. Combine the result of 1st and 2nd step and restrict the length to the specified character limit. If it is not possible, show warning message saying keyword length exceeds character limit
-  //   // 4. Generate as many combinations as possible till the variable limit specified.
-  //   if (keywordList().length == 0) return;
-  //   let availableKeywordList = [];
-  //   for (let j = 0; j < keywordList().length; j++) {
-  //     const word = keywordList()[j];
-  //     if (word.item.length <= maxVariableLength) {
-  //       availableKeywordList.push(word);
-  //     }
-  //   }
-  //   // show(keyList.map(x => x.item), "keyList");
-  //   // const prefixList = ["is", "has", "should"];
-  //   // for (let i = 0; i < maxNumberToGenerate; i++) {
-  //   // let varName = '';
-  //   // const prefix: string = varType() == "boolean" ? prefixList[Math.floor(Math.random() * prefixList.length)] : "";
-  //   const prefix: string = includePrefix ? pickRandomItem(booleanPrefixes) : "";
-  //   const genWords = combineKeywords(availableKeywordList.map(x => x.item), maxVariableLength, maxNumberToGenerate, includePrefix);
-  //   genWords.map(x => {
-  //     if (!varNames.includes(x)) {
-  //       varNames.push(x);
-  //     }
-  //     return x;
-  //   });
-  //   setGenVarNames(varNames);
-  // }
-
   /**
   * Generate variable names based on criteria selected
   * @param e - Button click event
@@ -182,20 +132,26 @@ export function CriteriaForm() {
   function handleGenerate(e: Event & { currentTarget: HTMLButtonElement }) {
     e.preventDefault();
     const maxTotalWords: number = calculateNumToGenerate(numToGenerate());
+    const maxVariableLength = calculateVarLength(varLength());
+    let prefixWordEligibleNames = fetchWordsWithinLength(prefixWordList, maxVariableLength);
+    let actionWordEligibleNames = fetchWordsWithinLength(actionWordList, maxVariableLength);
+    let highContextWordEligibleNames = fetchWordsWithinLength(highContextList, maxVariableLength);
+    let lowContextWordEligibleNames = fetchWordsWithinLength(lowContextList, maxVariableLength);
     const generatedWordList: string[] = [];
-    for (let i = 0; i < maxTotalWords; i++) {
-      const maxVariableLength = calculateVarLength(varLength());
-      const prefixWordEligibleNames = fetchWordsWithinLength(prefixWordList, maxVariableLength);
+    let wordsGeneratedCount = 0;
+    let wordsNotGeneratedCount = 0;
+    const maxRetryUntilWordGen = 5;
+    while (wordsGeneratedCount < maxTotalWords) {
       const prefixRand = pickRandomFromAccessor(prefixWordEligibleNames);
       let remainingChars: number = prefixRand ? maxVariableLength - prefixRand.length : maxVariableLength;
-      const actionWordEligibleNames = fetchWordsWithinLength(actionWordList, remainingChars);
+      actionWordEligibleNames = fetchWordsList(actionWordEligibleNames, remainingChars);
       const actionRand = pickRandomFromAccessor(actionWordEligibleNames);
       remainingChars = actionRand ? remainingChars - actionRand.length : remainingChars;
-      const highContextWordEligibleNames = fetchWordsWithinLength(highContextList, remainingChars);
+      highContextWordEligibleNames = fetchWordsList(highContextWordEligibleNames, remainingChars);
       const highCtxRand = pickRandomFromAccessor(highContextWordEligibleNames);
-      const lowContextWordEligibleNames = fetchWordsWithinLength(lowContextList, remainingChars);
+      remainingChars = highCtxRand ? remainingChars - highCtxRand.length : remainingChars;
+      lowContextWordEligibleNames = fetchWordsList(lowContextWordEligibleNames, remainingChars);
       const lowCtxRand = pickRandomFromAccessor(lowContextWordEligibleNames);
-      remainingChars = lowCtxRand ? remainingChars - lowCtxRand.length : remainingChars;
       const wordsToCombine = [];
       if (prefixRand) {
         wordsToCombine.push(prefixRand);
@@ -210,9 +166,15 @@ export function CriteriaForm() {
         wordsToCombine.push(lowCtxRand);
       }
       const fullWordWithCasing = combineWordsWithCasing(wordsToCombine, getCasingFromString(namingConv()));
-      // const fullWord = nullRemove(prefixRand) + nullRemove(actionRand) + nullRemove(lowCtxRand) + nullRemove(highCtxRand);
       if (fullWordWithCasing && !generatedWordList.includes(fullWordWithCasing)) {
         generatedWordList.push(fullWordWithCasing);
+        wordsGeneratedCount++;
+      }
+      else {
+        wordsNotGeneratedCount++;
+        if (wordsNotGeneratedCount > maxRetryUntilWordGen) {
+          break;
+        }
       }
     }
     setGenVarNames(generatedWordList);

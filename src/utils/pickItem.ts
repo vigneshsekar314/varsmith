@@ -30,9 +30,13 @@ function fetchWordsWithinLength(words: Accessor<WordListType[]>, minWordLen: num
   return words().filter((item) => item.item.length <= minWordLen);
 }
 
+function fetchWordsList(words: WordListType[], minWordLen: number) {
+  return words.filter((item) => item.item.length <= minWordLen);
+}
+
 function nullRemove(word: string | null): string {
   return word ? word : "";
 }
 
 
-export { pickRandomItem, getMinPrefixLength, fetchWordsWithinLength, pickRandomFromAccessor, nullRemove };
+export { pickRandomItem, getMinPrefixLength, fetchWordsWithinLength, pickRandomFromAccessor, nullRemove, fetchWordsList };
