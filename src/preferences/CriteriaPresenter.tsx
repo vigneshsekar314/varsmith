@@ -1,12 +1,11 @@
 import { Accessor, createSignal, For } from "solid-js";
-import { Portal } from "solid-js/web";
 import type { WordListType } from "./CriteriaForm";
-import { boolPrefixList, numberToGenOptions, otherPrefixList, prefixPortalTitle, varLengthOptions, } from "../constants/criteriaConstants";
+import { numberToGenOptions, prefixPortalTitle, varLengthOptions, } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
 import { KeywordList } from "./KeywordList";
 import { CasingOptions } from "../constants/criteriaConstants";
 import { PickButton } from "../common/PickButton";
-import { Show } from "solid-js";
+import { Sidebar } from "./Sidebar";
 
 interface CriteriaPresenterProps {
   actionWord: Accessor<string>;
@@ -53,6 +52,11 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
 
   const [isSidebarOpen, setIsSidebarOpen] = createSignal(false);
   const [portalTitle, setPortalTitle] = createSignal("");
+
+  function pickButtonClick() {
+    setPortalTitle((prev) => prev ? "" : prefixPortalTitle);
+    setIsSidebarOpen((prev) => !prev)
+  }
 
 
   return (
@@ -128,55 +132,13 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
         </div>
       </form >
       {(generatedNames() && generatedNames().length != 0) && <GeneratedVars generatedVars={generatedNames} />}
-      <Show when={isSidebarOpen()}>
-        <Portal>
-          <div class="m-4 p-4 fixed top-30 right-0 md:w-64 h-[calc(100vh-30)] bg-gray-300 border rounded-lg z-40">
-            <button type="button" class="absolute ml-1 mr-1 p-1 top-3 right-3 bg-gray-700 border rounded-sm active:bg-gray-600 text-white/90" onclick={() => {
-              setPortalTitle((prev) => prev ? "" : prefixPortalTitle);
-              setIsSidebarOpen((prev) => !prev)
-            }}>
-              x
-            </button>
-            <div>
-              Select {portalTitle()} words
-            </div>
-            <Show when={portalTitle() == prefixPortalTitle}>
-              <div class="m-1 p-1 flex flex-col">
-                <div>
-                  <div>
-                    <p>
-                      Boolean
-                    </p>
-                    <For each={boolPrefixList}>
-                      {(prefixItem) =>
-                        <div>
-                          <input type="checkbox" class="mr-4 pr-4"
-                            checked={prefixWordList().map(x => x.id).includes(prefixItem.id)}
-                            onchange={(e) => props.onAddPrefixList(e, prefixItem, e.currentTarget.checked)}
-                          />
-                          {prefixItem.item}
-                        </div>
-                      }
-                    </For>
-                  </div>
-                  <Show when={otherPrefixList && otherPrefixList.length != 0}>
-                    <div class="pt-2 mt-2">
-                      <p>Others</p>
-                      <For each={otherPrefixList}>
-                        {(otherPrefixItem) =>
-                          <div>
-                            <input type="checkbox" />
-                            {otherPrefixItem}
-                          </div>}
-                      </For>
-                    </div>
-                  </Show>
-                </div>
-              </div>
-            </Show>
-          </div>
-        </Portal>
-      </Show>
+      <Sidebar
+        onClick={pickButtonClick}
+        isSideBarOpen={isSidebarOpen}
+        portalTitle={portalTitle}
+        onAddPrefixList={props.onAddPrefixList}
+        prefixWordList={prefixWordList}
+      />
     </div >
   );
 }

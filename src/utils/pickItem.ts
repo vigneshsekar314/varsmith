@@ -1,4 +1,3 @@
-import { booleanPrefixes } from "../constants/criteriaConstants";
 import { Accessor } from "solid-js";
 import { WordListType } from "../preferences/CriteriaForm";
 
@@ -22,9 +21,6 @@ function pickRandomFromAccessor(items: WordListType[]): string | null {
   return wordToPick.item;
 }
 
-function getMinPrefixLength() {
-  return Math.min(...booleanPrefixes.map(x => x.length));
-}
 
 function fetchWordsWithinLength(words: Accessor<WordListType[]>, minWordLen: number) {
   return words().filter((item) => item.item.length <= minWordLen);
@@ -39,4 +35,4 @@ function nullRemove(word: string | null): string {
 }
 
 
-export { pickRandomItem, getMinPrefixLength, fetchWordsWithinLength, pickRandomFromAccessor, nullRemove, fetchWordsList };
+export { pickRandomItem, fetchWordsWithinLength, pickRandomFromAccessor, nullRemove, fetchWordsList };

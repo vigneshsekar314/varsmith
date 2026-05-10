@@ -21,12 +21,6 @@ enum CasingOptions {
   kebabCase = "kebab-case"
 }
 
-const booleanPrefixes = ["is", "has", "do", "should"];
-
-const nonBooleanVarType = "non-boolean";
-const booleanVarType = "boolean";
-const varTypes = [booleanVarType, nonBooleanVarType];
-
 const boolPrefixList: WordListType[] = [
   {
     id: "6501774c-494b-409f-a764-4e27d5034fcc",
@@ -56,4 +50,4 @@ const lowContextList: string[] = [];
 
 const prefixPortalTitle = "Prefix";
 
-export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, booleanPrefixes, varTypes, numberToGenOptions, nonBooleanVarType, booleanVarType, varLengthOptions, prefixPortalTitle, boolPrefixList, otherPrefixList, actionWordsList, highContextList, lowContextList };
+export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, numberToGenOptions, varLengthOptions, prefixPortalTitle, boolPrefixList, otherPrefixList, actionWordsList, highContextList, lowContextList };
