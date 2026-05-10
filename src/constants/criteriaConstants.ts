@@ -27,7 +27,6 @@ const nonBooleanVarType = "non-boolean";
 const booleanVarType = "boolean";
 const varTypes = [booleanVarType, nonBooleanVarType];
 
-const booleanPrefixList = ["should", "is", "do", "does", "has"];
 const boolPrefixList: WordListType[] = [
   {
     id: "6501774c-494b-409f-a764-4e27d5034fcc",

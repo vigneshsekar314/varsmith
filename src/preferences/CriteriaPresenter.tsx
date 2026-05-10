@@ -166,6 +166,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
                         {(otherPrefixItem) =>
                           <div>
                             <input type="checkbox" />
+                            {otherPrefixItem}
                           </div>}
                       </For>
                     </div>
