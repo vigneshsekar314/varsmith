@@ -65,6 +65,14 @@ export function CriteriaForm() {
     setPrefixWordList((prev) => prev.filter(x => x.id != id));
   }
 
+  function handleAddPrefixList(e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, isChecked: boolean) {
+    if (isChecked) {
+      setPrefixWordList((prev) => [...prev, { id: prefixWord.id, item: prefixWord.item }]);
+    } else {
+      setPrefixWordList((prev) => prev.filter(x => x.id != prefixWord.id));
+    }
+  }
+
   /**
   * Handles changes in High Context input field
   * @param e - event object for input field change
@@ -240,6 +248,7 @@ export function CriteriaForm() {
       onRemoveHighContextList={handleRemoveHighContextList}
       onPrefixWordChange={handlePrefixWordChange}
       onRemovePrefixList={handleRemovePrefixList}
+      onAddPrefixList={handleAddPrefixList}
       varLength={varLength}
       namingConv={namingConv}
       numToGenerate={numToGenerate}

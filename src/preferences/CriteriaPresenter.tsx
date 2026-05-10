@@ -1,7 +1,7 @@
 import { Accessor, createSignal, For } from "solid-js";
 import { Portal } from "solid-js/web";
 import type { WordListType } from "./CriteriaForm";
-import { booleanPrefixes, booleanPrefixList, numberToGenOptions, otherPrefixList, prefixPortalTitle, varLengthOptions, } from "../constants/criteriaConstants";
+import { boolPrefixList, numberToGenOptions, otherPrefixList, prefixPortalTitle, varLengthOptions, } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
 import { KeywordList } from "./KeywordList";
 import { CasingOptions } from "../constants/criteriaConstants";
@@ -25,6 +25,7 @@ interface CriteriaPresenterProps {
   onRemoveLowContextList: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
   onPrefixWordChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
   onRemovePrefixList: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
+  onAddPrefixList: (e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, checked: boolean) => void;
   varLength: Accessor<string>;
   namingConv: Accessor<string>;
   numToGenerate: Accessor<string>;
@@ -63,7 +64,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
           <PickButton buttonName={(isSidebarOpen() ? "Close" : "Pick")} onClick={() => {
-            setPortalTitle(prefixPortalTitle);
+            setPortalTitle((prev) => prev ? "" : prefixPortalTitle);
             setIsSidebarOpen((prev) => !prev)
           }} />
         </div>
@@ -129,7 +130,13 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
       {(generatedNames() && generatedNames().length != 0) && <GeneratedVars generatedVars={generatedNames} />}
       <Show when={isSidebarOpen()}>
         <Portal>
-          <div class="m-4 p-4 fixed top-30 right-0 w-200 h-230 bg-gray-300 border rounded-lg z-40">
+          <div class="m-4 p-4 fixed top-30 right-0 md:w-64 h-[calc(100vh-30)] bg-gray-300 border rounded-lg z-40">
+            <button type="button" class="absolute ml-1 mr-1 p-1 top-3 right-3 bg-gray-700 border rounded-sm active:bg-gray-600 text-white/90" onclick={() => {
+              setPortalTitle((prev) => prev ? "" : prefixPortalTitle);
+              setIsSidebarOpen((prev) => !prev)
+            }}>
+              x
+            </button>
             <div>
               Select {portalTitle()} words
             </div>
@@ -140,23 +147,29 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
                     <p>
                       Boolean
                     </p>
-                    <For each={booleanPrefixList}>
+                    <For each={boolPrefixList}>
                       {(prefixItem) =>
                         <div>
-                          <input type="checkbox" class="mr-4 pr-4" />
-                          {prefixItem}
-                        </div>}
+                          <input type="checkbox" class="mr-4 pr-4"
+                            checked={prefixWordList().map(x => x.id).includes(prefixItem.id)}
+                            onchange={(e) => props.onAddPrefixList(e, prefixItem, e.currentTarget.checked)}
+                          />
+                          {prefixItem.item}
+                        </div>
+                      }
                     </For>
                   </div>
-                  <div class="pt-2 mt-2">
-                    <p>Others</p>
-                    <For each={otherPrefixList}>
-                      {(otherPrefixItem) =>
-                        <div>
-                          <input type="checkbox" />
-                        </div>}
-                    </For>
-                  </div>
+                  <Show when={otherPrefixList && otherPrefixList.length != 0}>
+                    <div class="pt-2 mt-2">
+                      <p>Others</p>
+                      <For each={otherPrefixList}>
+                        {(otherPrefixItem) =>
+                          <div>
+                            <input type="checkbox" />
+                          </div>}
+                      </For>
+                    </div>
+                  </Show>
                 </div>
               </div>
             </Show>
