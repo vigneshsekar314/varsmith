@@ -1,4 +1,4 @@
-import { Accessor, createSignal, For } from "solid-js";
+import { Accessor, createSignal, For, Show } from "solid-js";
 import type { WordListType } from "./CriteriaForm";
 import { numberToGenOptions, prefixPortalTitle, varLengthOptions, } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
@@ -53,8 +53,8 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
   const [isSidebarOpen, setIsSidebarOpen] = createSignal(false);
   const [portalTitle, setPortalTitle] = createSignal("");
 
-  function pickButtonClick() {
-    setPortalTitle((prev) => prev ? "" : prefixPortalTitle);
+  function pickButtonClick(title: string = prefixPortalTitle) {
+    setPortalTitle((prev) => prev ? "" : title);
     setIsSidebarOpen((prev) => !prev)
   }
 
@@ -68,12 +68,12 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
           <PickButton buttonName={(isSidebarOpen() ? "Close" : "Pick")} onClick={() => {
-            setPortalTitle((prev) => prev ? "" : prefixPortalTitle);
-            setIsSidebarOpen((prev) => !prev)
+            pickButtonClick();
           }} />
         </div>
-        {prefixWordList().length != 0 &&
-          <KeywordList labelName="Prefix word list" keywordList={prefixWordList} onRemoveTag={props.onRemovePrefixList} />}
+        <Show when={prefixWordList().length != 0}>
+          <KeywordList labelName="Prefix word list" keywordList={prefixWordList} onRemoveTag={props.onRemovePrefixList} />
+        </Show>
         <div class="m-2 p-2 flex">
           <label for="txtActions" class="ml-2 mr-2 pl-2 pr-2 min-w-md font-sans">Action Words</label>
           <input type="text" id="txtActions" value={actionWord()} oninput={props.onActionWordChange}
@@ -81,24 +81,27 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           />
           <PickButton buttonName="Pick" onClick={() => { }} />
         </div>
-        {actionWordList().length != 0 &&
-          <KeywordList labelName="Action word list" keywordList={actionWordList} onRemoveTag={props.onRemoveActionList} />}
+        <Show when={actionWordList().length != 0}>
+          <KeywordList labelName="Action word list" keywordList={actionWordList} onRemoveTag={props.onRemoveActionList} />
+        </Show>
         <div class="m-2 p-2 flex">
           <label for="txtHighContext" class="ml-2 mr-2 pl-2 pr-2 min-w-md font-sans">High Context Words</label>
           <input type="text" id="txtHighContext" value={highContextWord()} oninput={props.onHighContextChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
         </div>
-        {highContextWordList().length != 0 &&
-          <KeywordList labelName="High context list" keywordList={highContextWordList} onRemoveTag={props.onRemoveHighContextList} />}
+        <Show when={highContextWordList().length != 0}>
+          <KeywordList labelName="High context list" keywordList={highContextWordList} onRemoveTag={props.onRemoveHighContextList} />
+        </Show>
         <div class="m-2 p-2 flex">
           <label for="txtLowContext" class="ml-2 mr-2 pl-2 pr-2 min-w-md font-sans">Low Context Words</label>
           <input type="text" id="txtLowContext" value={lowContextWord()} oninput={props.onLowContextChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
         </div>
-        {lowContextList().length != 0 &&
-          <KeywordList labelName="Low context words" keywordList={lowContextList} onRemoveTag={props.onRemoveLowContextList} />}
+        <Show when={lowContextList().length != 0}>
+          <KeywordList labelName="Low context words" keywordList={lowContextList} onRemoveTag={props.onRemoveLowContextList} />
+        </Show>
         <div class="m-2 p-2 flex">
           <label for="txtVarLength" class="ml-2 pl-2 mr-2 pr-2 min-w-md" >Variable Length</label>
           <select id="txtVarLength" class="ml-2 pl-2 mr-2 pr-2 border rounded-md" value={varLength()} onchange={props.onVarLenChange}>
@@ -131,7 +134,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           </button>
         </div>
       </form >
-      {(generatedNames() && generatedNames().length != 0) && <GeneratedVars generatedVars={generatedNames} />}
+      <Show when={(generatedNames() && generatedNames().length != 0)}>
+        <GeneratedVars generatedVars={generatedNames} />
+      </Show>
       <Sidebar
         onClick={pickButtonClick}
         isSideBarOpen={isSidebarOpen}
