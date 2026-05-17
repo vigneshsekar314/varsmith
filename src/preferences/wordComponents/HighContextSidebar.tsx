@@ -1,5 +1,5 @@
 import { Show, For } from "solid-js";
-import { boolPrefixList, otherPrefixList, highContextPortalTitle } from "../../constants/criteriaConstants";
+import { boolPrefixList, highContextPortalTitle } from "../../constants/criteriaConstants";
 import { WordListType } from "../CriteriaForm";
 
 
@@ -33,18 +33,6 @@ export function HighContextSidebar(props: HighContextSidebarProps) {
               }
             </For>
           </div>
-          <Show when={otherPrefixList && otherPrefixList.length != 0}>
-            <div class="pt-2 mt-2">
-              <p>Others</p>
-              <For each={otherPrefixList}>
-                {(otherPrefixItem) =>
-                  <div>
-                    <input type="checkbox" />
-                    {otherPrefixItem}
-                  </div>}
-              </For>
-            </div>
-          </Show>
         </div>
       </div>
     </Show>

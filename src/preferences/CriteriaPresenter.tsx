@@ -151,7 +151,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           onClick={() => pickButtonClick(prefixPortalTitle)}
           portalTitle={portalTitle}
           onAddList={props.onAddPrefixList}
-          prefixWordList={prefixWordList}
+          addedWordList={prefixWordList}
         />
       </Show>
       <Show when={portalTitle() == actionPortalTitle}>
@@ -159,7 +159,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           onClick={() => pickButtonClick(actionPortalTitle)}
           portalTitle={portalTitle}
           onAddList={props.onAddActionList}
-          prefixWordList={actionWordList}
+          addedWordList={actionWordList}
         />
       </Show>
       <Show when={portalTitle() == highContextPortalTitle}>
@@ -167,7 +167,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           onClick={() => pickButtonClick(highContextPortalTitle)}
           portalTitle={portalTitle}
           onAddList={props.onAddHCList}
-          prefixWordList={highContextWordList}
+          addedWordList={highContextWordList}
         />
       </Show>
       <Show when={portalTitle() == lowContextPortalTitle}>
@@ -175,7 +175,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           onClick={() => pickButtonClick(lowContextPortalTitle)}
           portalTitle={portalTitle}
           onAddList={props.onAddLCList}
-          prefixWordList={lowContextList}
+          addedWordList={lowContextList}
         />
       </Show>
     </div >

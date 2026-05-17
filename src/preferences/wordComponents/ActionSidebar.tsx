@@ -1,51 +1,30 @@
-import { Show, For } from "solid-js";
-import { boolPrefixList, otherPrefixList, actionPortalTitle } from "../../constants/criteriaConstants";
+import { Show } from "solid-js";
+import { actionPortalTitle, dataActionList, mutationActionList, transformationActionList, collectionActionList, uiLifecycleActionList, eventsActionList, ioActionList } from "../../constants/criteriaConstants";
 import { WordListType } from "../CriteriaForm";
+import { CheckboxLists } from "./CheckboxLists";
 
 
 interface ActionSidebarProps {
   portalTitle: () => string;
-  prefixWordList: () => WordListType[];
-  onAddPrefixList: (e: Event & { currentTarget: HTMLInputElement }, prefixItem: WordListType, isChecked: boolean) => void;
+  addedWordList: () => WordListType[];
+  onAddList: (e: Event & { currentTarget: HTMLInputElement }, prefixItem: WordListType, isChecked: boolean) => void;
   onClick: (sideBarName: string) => void;
 }
 
 export function ActionSidebar(props: ActionSidebarProps) {
   const portalTitle = () => props.portalTitle();
-  const prefixWordList = () => props.prefixWordList();
+  const addedWordList = () => props.addedWordList();
+
   return (
     <Show when={portalTitle() == actionPortalTitle}>
       <div class="m-1 p-1 flex flex-col">
-        <div>
-          <div>
-            <p>
-              Boolean
-            </p>
-            <For each={boolPrefixList}>
-              {(prefixItem) =>
-                <div>
-                  <input type="checkbox" class="mr-4 pr-4"
-                    checked={prefixWordList().map(x => x.id).includes(prefixItem.id)}
-                    onchange={(e) => props.onAddPrefixList(e, prefixItem, e.currentTarget.checked)}
-                  />
-                  {prefixItem.item}
-                </div>
-              }
-            </For>
-          </div>
-          <Show when={otherPrefixList && otherPrefixList.length != 0}>
-            <div class="pt-2 mt-2">
-              <p>Others</p>
-              <For each={otherPrefixList}>
-                {(otherPrefixItem) =>
-                  <div>
-                    <input type="checkbox" />
-                    {otherPrefixItem}
-                  </div>}
-              </For>
-            </div>
-          </Show>
-        </div>
+        <CheckboxLists categoryName="Data" allWords={dataActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="Mutation" allWords={mutationActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="Transformation" allWords={transformationActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="Collection" allWords={collectionActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="UI lifecycle" allWords={uiLifecycleActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="events" allWords={eventsActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="io" allWords={ioActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
       </div>
     </Show>
   );

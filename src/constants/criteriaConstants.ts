@@ -90,7 +90,6 @@ const dataPrefixList: WordListType[] = [
     item: "default"
   }
 ];
-const otherPrefixList: string[] = [];
 const actionWordsList: string[] = [];
 
 const dataActionList: WordListType[] = [
@@ -398,4 +397,4 @@ const actionPortalTitle = "Action";
 const highContextPortalTitle = "High context";
 const lowContextPortalTitle = "Low context";
 
-export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, numberToGenOptions, varLengthOptions, boolPrefixList, otherPrefixList, actionWordsList, highContextList, lowContextList, boundaryPrefixList, statePrefixList, dataPrefixList, dataActionList, mutationActionList, transformationActionList, collectionActionList, uiLifecycleActionList, eventsActionList, ioActionList, domainHCList, uiHCList, dataHCList, ecomHCList, eventsHCList, qualifiersLCList, spatialLCList, paginationLCList, prefixPortalTitle, actionPortalTitle, highContextPortalTitle, lowContextPortalTitle };
+export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, numberToGenOptions, varLengthOptions, boolPrefixList, actionWordsList, highContextList, lowContextList, boundaryPrefixList, statePrefixList, dataPrefixList, dataActionList, mutationActionList, transformationActionList, collectionActionList, uiLifecycleActionList, eventsActionList, ioActionList, domainHCList, uiHCList, dataHCList, ecomHCList, eventsHCList, qualifiersLCList, spatialLCList, paginationLCList, prefixPortalTitle, actionPortalTitle, highContextPortalTitle, lowContextPortalTitle };
