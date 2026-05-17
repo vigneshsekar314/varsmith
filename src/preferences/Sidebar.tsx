@@ -6,23 +6,21 @@ import { WordListType } from "./CriteriaForm";
 import { otherPrefixList } from "../constants/criteriaConstants";
 
 interface SidebarProps {
-  isSideBarOpen: Accessor<boolean>;
   portalTitle: Accessor<string>;
-  onClick: () => void;
+  onClick: (sideBarName: string) => void;
   prefixWordList: Accessor<WordListType[]>;
   onAddPrefixList: (e: Event & { currentTarget: HTMLInputElement }, prefixItem: WordListType, isChecked: boolean) => void;
 }
 
 function Sidebar(props: SidebarProps) {
-  const isSidebarOpen = () => props.isSideBarOpen();
   const portalTitle = () => props.portalTitle();
   const prefixWordList = () => props.prefixWordList();
 
   return (
-    <Show when={isSidebarOpen()}>
+    <Show when={portalTitle() !== ""}>
       <Portal>
         <div class="m-4 p-4 fixed top-30 right-0 md:w-64 h-[calc(100vh-30)] bg-gray-300 border rounded-lg z-40">
-          <button type="button" class="absolute ml-1 mr-1 p-1 top-3 right-3 bg-gray-700 border rounded-sm active:bg-gray-600 text-white/90" onclick={() => props.onClick()}>
+          <button type="button" class="absolute ml-1 mr-1 p-1 top-3 right-3 bg-gray-700 border rounded-sm active:bg-gray-600 text-white/90" onclick={() => props.onClick(portalTitle())}>
             x
           </button>
           <div>

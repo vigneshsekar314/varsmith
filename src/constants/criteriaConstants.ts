@@ -394,5 +394,8 @@ const paginationLCList: WordListType[] = [
 
 
 const prefixPortalTitle = "Prefix";
+const actionPortalTitle = "Action";
+const highContextPortalTitle = "High context";
+const lowContextPortalTitle = "Low context";
 
-export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, numberToGenOptions, varLengthOptions, prefixPortalTitle, boolPrefixList, otherPrefixList, actionWordsList, highContextList, lowContextList, boundaryPrefixList, statePrefixList, dataPrefixList, dataActionList, mutationActionList, transformationActionList, collectionActionList, uiLifecycleActionList, eventsActionList, ioActionList, domainHCList, uiHCList, dataHCList, ecomHCList, eventsHCList, qualifiersLCList, spatialLCList, paginationLCList };
+export { twoToFive, sixToTwelve, thirteenToSixteen, uptoFive, uptoTen, uptoFifteen, noLimit, CasingOptions, numberToGenOptions, varLengthOptions, boolPrefixList, otherPrefixList, actionWordsList, highContextList, lowContextList, boundaryPrefixList, statePrefixList, dataPrefixList, dataActionList, mutationActionList, transformationActionList, collectionActionList, uiLifecycleActionList, eventsActionList, ioActionList, domainHCList, uiHCList, dataHCList, ecomHCList, eventsHCList, qualifiersLCList, spatialLCList, paginationLCList, prefixPortalTitle, actionPortalTitle, highContextPortalTitle, lowContextPortalTitle };

@@ -1,6 +1,6 @@
 import { Accessor, createSignal, For, Show } from "solid-js";
 import type { WordListType } from "./CriteriaForm";
-import { numberToGenOptions, prefixPortalTitle, varLengthOptions, } from "../constants/criteriaConstants";
+import { numberToGenOptions, prefixPortalTitle, varLengthOptions, highContextPortalTitle, lowContextPortalTitle, actionPortalTitle } from "../constants/criteriaConstants";
 import { GeneratedVars } from "./GeneratedVars";
 import { KeywordList } from "./KeywordList";
 import { CasingOptions } from "../constants/criteriaConstants";
@@ -50,12 +50,10 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
   const numToGenerate = () => props.numToGenerate();
   const generatedNames = () => props.generatedNames();
 
-  const [isSidebarOpen, setIsSidebarOpen] = createSignal(false);
-  const [portalTitle, setPortalTitle] = createSignal("");
+  const [portalTitle, setPortalTitle] = createSignal<string>("");
 
-  function pickButtonClick(title: string = prefixPortalTitle) {
-    setPortalTitle((prev) => prev ? "" : title);
-    setIsSidebarOpen((prev) => !prev)
+  function pickButtonClick(title: string) {
+    setPortalTitle((prev) => prev == title ? "" : title);
   }
 
 
@@ -67,8 +65,8 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           <input type="text" id="txtPrefixWords" value={prefixWord()} oninput={props.onPrefixWordChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
-          <PickButton buttonName={(isSidebarOpen() ? "Close" : "Pick")} onClick={() => {
-            pickButtonClick();
+          <PickButton buttonName={(portalTitle() == prefixPortalTitle ? "Close" : "Pick")} onClick={() => {
+            pickButtonClick(prefixPortalTitle);
           }} />
         </div>
         <Show when={prefixWordList().length != 0}>
@@ -79,7 +77,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           <input type="text" id="txtActions" value={actionWord()} oninput={props.onActionWordChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
-          <PickButton buttonName="Pick" onClick={() => { }} />
+          <PickButton buttonName={(portalTitle() == actionPortalTitle ? "Close" : "Pick")} onClick={() => {
+            pickButtonClick(actionPortalTitle);
+          }} />
         </div>
         <Show when={actionWordList().length != 0}>
           <KeywordList labelName="Action word list" keywordList={actionWordList} onRemoveTag={props.onRemoveActionList} />
@@ -89,6 +89,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           <input type="text" id="txtHighContext" value={highContextWord()} oninput={props.onHighContextChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
+          <PickButton buttonName={(portalTitle() == highContextPortalTitle ? "Close" : "Pick")} onClick={() => {
+            pickButtonClick(highContextPortalTitle);
+          }} />
         </div>
         <Show when={highContextWordList().length != 0}>
           <KeywordList labelName="High context list" keywordList={highContextWordList} onRemoveTag={props.onRemoveHighContextList} />
@@ -98,6 +101,9 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           <input type="text" id="txtLowContext" value={lowContextWord()} oninput={props.onLowContextChange}
             class="ml-2 pl-2 mr-2 pr-2 border rounded-md min-w-md" placeholder="press comma or space to add words"
           />
+          <PickButton buttonName={(portalTitle() == lowContextPortalTitle ? "Close" : "Pick")} onClick={() => {
+            pickButtonClick(lowContextPortalTitle);
+          }} />
         </div>
         <Show when={lowContextList().length != 0}>
           <KeywordList labelName="Low context words" keywordList={lowContextList} onRemoveTag={props.onRemoveLowContextList} />
@@ -137,13 +143,38 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
       <Show when={(generatedNames() && generatedNames().length != 0)}>
         <GeneratedVars generatedVars={generatedNames} />
       </Show>
-      <Sidebar
-        onClick={pickButtonClick}
-        isSideBarOpen={isSidebarOpen}
-        portalTitle={portalTitle}
-        onAddPrefixList={props.onAddPrefixList}
-        prefixWordList={prefixWordList}
-      />
+      <Show when={portalTitle() == prefixPortalTitle}>
+        <Sidebar
+          onClick={() => pickButtonClick(prefixPortalTitle)}
+          portalTitle={portalTitle}
+          onAddPrefixList={props.onAddPrefixList}
+          prefixWordList={prefixWordList}
+        />
+      </Show>
+      <Show when={portalTitle() == actionPortalTitle}>
+        <Sidebar
+          onClick={() => pickButtonClick(actionPortalTitle)}
+          portalTitle={portalTitle}
+          onAddPrefixList={props.onAddPrefixList}
+          prefixWordList={prefixWordList}
+        />
+      </Show>
+      <Show when={portalTitle() == highContextPortalTitle}>
+        <Sidebar
+          onClick={() => pickButtonClick(highContextPortalTitle)}
+          portalTitle={portalTitle}
+          onAddPrefixList={props.onAddPrefixList}
+          prefixWordList={prefixWordList}
+        />
+      </Show>
+      <Show when={portalTitle() == lowContextPortalTitle}>
+        <Sidebar
+          onClick={() => pickButtonClick(lowContextPortalTitle)}
+          portalTitle={portalTitle}
+          onAddPrefixList={props.onAddPrefixList}
+          prefixWordList={prefixWordList}
+        />
+      </Show>
     </div >
   );
 }
