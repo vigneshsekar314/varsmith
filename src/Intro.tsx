@@ -6,7 +6,7 @@ function Intro() {
         Varsmith
       </h1>
       <main class="m-2 p-2 flex font-serif text-2xl ">
-        Varsmith helps you generate variable names based on your preference. Provide few keywords and generate variable name combination around those keywords. Try playing around with all of the settings :)
+        Varsmith helps you generate variable names based on your preference. Based on the principles from the &nbsp; <a href="https://github.com/kettanaito/naming-cheatsheet" class="text-blue-600 visited:text-purple-600" target="_blank">naming-cheatsheet</a>
       </main>
     </>
   );
