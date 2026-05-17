@@ -1,15 +1,17 @@
-import { Show, For } from "solid-js";
+import { Show } from "solid-js";
 import { Accessor } from "solid-js/types/server/reactive.js";
 import { Portal } from "solid-js/web";
-import { prefixPortalTitle, boolPrefixList } from "../constants/criteriaConstants";
 import { WordListType } from "./CriteriaForm";
-import { otherPrefixList } from "../constants/criteriaConstants";
+import { PrefixSidebar } from "./wordComponents/PrefixSidebar";
+import { ActionSidebar } from "./wordComponents/ActionSidebar";
+import { HighContextSidebar } from "./wordComponents/HighContextSidebar";
+import { LowContextSidebar } from "./wordComponents/LowContextSidebar";
 
 interface SidebarProps {
   portalTitle: Accessor<string>;
   onClick: (sideBarName: string) => void;
   prefixWordList: Accessor<WordListType[]>;
-  onAddPrefixList: (e: Event & { currentTarget: HTMLInputElement }, prefixItem: WordListType, isChecked: boolean) => void;
+  onAddList: (e: Event & { currentTarget: HTMLInputElement }, prefixItem: WordListType, isChecked: boolean) => void;
 }
 
 function Sidebar(props: SidebarProps) {
@@ -26,40 +28,10 @@ function Sidebar(props: SidebarProps) {
           <div>
             Select {portalTitle()} words
           </div>
-          <Show when={portalTitle() == prefixPortalTitle}>
-            <div class="m-1 p-1 flex flex-col">
-              <div>
-                <div>
-                  <p>
-                    Boolean
-                  </p>
-                  <For each={boolPrefixList}>
-                    {(prefixItem) =>
-                      <div>
-                        <input type="checkbox" class="mr-4 pr-4"
-                          checked={prefixWordList().map(x => x.id).includes(prefixItem.id)}
-                          onchange={(e) => props.onAddPrefixList(e, prefixItem, e.currentTarget.checked)}
-                        />
-                        {prefixItem.item}
-                      </div>
-                    }
-                  </For>
-                </div>
-                <Show when={otherPrefixList && otherPrefixList.length != 0}>
-                  <div class="pt-2 mt-2">
-                    <p>Others</p>
-                    <For each={otherPrefixList}>
-                      {(otherPrefixItem) =>
-                        <div>
-                          <input type="checkbox" />
-                          {otherPrefixItem}
-                        </div>}
-                    </For>
-                  </div>
-                </Show>
-              </div>
-            </div>
-          </Show>
+          <PrefixSidebar prefixWordList={prefixWordList} onAddPrefixList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
+          <ActionSidebar prefixWordList={prefixWordList} onAddPrefixList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
+          <HighContextSidebar prefixWordList={prefixWordList} onAddPrefixList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
+          <LowContextSidebar prefixWordList={prefixWordList} onAddPrefixList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
         </div>
       </Portal>
     </Show>

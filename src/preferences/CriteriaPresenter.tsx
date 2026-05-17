@@ -25,6 +25,9 @@ interface CriteriaPresenterProps {
   onPrefixWordChange: (e: Event & { currentTarget: HTMLInputElement }) => void;
   onRemovePrefixList: (e: Event & { currentTarget: HTMLButtonElement }, id: string) => void;
   onAddPrefixList: (e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, checked: boolean) => void;
+  onAddActionList: (e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, checked: boolean) => void;
+  onAddHCList: (e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, checked: boolean) => void;
+  onAddLCList: (e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, checked: boolean) => void;
   varLength: Accessor<string>;
   namingConv: Accessor<string>;
   numToGenerate: Accessor<string>;
@@ -147,7 +150,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
         <Sidebar
           onClick={() => pickButtonClick(prefixPortalTitle)}
           portalTitle={portalTitle}
-          onAddPrefixList={props.onAddPrefixList}
+          onAddList={props.onAddPrefixList}
           prefixWordList={prefixWordList}
         />
       </Show>
@@ -155,24 +158,24 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
         <Sidebar
           onClick={() => pickButtonClick(actionPortalTitle)}
           portalTitle={portalTitle}
-          onAddPrefixList={props.onAddPrefixList}
-          prefixWordList={prefixWordList}
+          onAddList={props.onAddActionList}
+          prefixWordList={actionWordList}
         />
       </Show>
       <Show when={portalTitle() == highContextPortalTitle}>
         <Sidebar
           onClick={() => pickButtonClick(highContextPortalTitle)}
           portalTitle={portalTitle}
-          onAddPrefixList={props.onAddPrefixList}
-          prefixWordList={prefixWordList}
+          onAddList={props.onAddHCList}
+          prefixWordList={highContextWordList}
         />
       </Show>
       <Show when={portalTitle() == lowContextPortalTitle}>
         <Sidebar
           onClick={() => pickButtonClick(lowContextPortalTitle)}
           portalTitle={portalTitle}
-          onAddPrefixList={props.onAddPrefixList}
-          prefixWordList={prefixWordList}
+          onAddList={props.onAddLCList}
+          prefixWordList={lowContextList}
         />
       </Show>
     </div >

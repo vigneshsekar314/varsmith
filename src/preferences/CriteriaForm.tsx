@@ -73,6 +73,30 @@ export function CriteriaForm() {
     }
   }
 
+  function handleAddActionList(e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, isChecked: boolean) {
+    if (isChecked) {
+      setActionWordList((prev) => [...prev, { id: prefixWord.id, item: prefixWord.item }]);
+    } else {
+      setActionWordList((prev) => prev.filter(x => x.id != prefixWord.id));
+    }
+  }
+
+  function handleAddHCList(e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, isChecked: boolean) {
+    if (isChecked) {
+      setHighContextList((prev) => [...prev, { id: prefixWord.id, item: prefixWord.item }]);
+    } else {
+      setHighContextList((prev) => prev.filter(x => x.id != prefixWord.id));
+    }
+  }
+
+  function handleAddLCList(e: Event & { currentTarget: HTMLInputElement }, prefixWord: WordListType, isChecked: boolean) {
+    if (isChecked) {
+      setLowContextList((prev) => [...prev, { id: prefixWord.id, item: prefixWord.item }]);
+    } else {
+      setLowContextList((prev) => prev.filter(x => x.id != prefixWord.id));
+    }
+  }
+
   /**
   * Handles changes in High Context input field
   * @param e - event object for input field change
@@ -249,6 +273,9 @@ export function CriteriaForm() {
       onPrefixWordChange={handlePrefixWordChange}
       onRemovePrefixList={handleRemovePrefixList}
       onAddPrefixList={handleAddPrefixList}
+      onAddActionList={handleAddActionList}
+      onAddHCList={handleAddHCList}
+      onAddLCList={handleAddLCList}
       varLength={varLength}
       namingConv={namingConv}
       numToGenerate={numToGenerate}
