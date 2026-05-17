@@ -1,5 +1,4 @@
-import { Show } from "solid-js";
-import { Accessor } from "solid-js/types/server/reactive.js";
+import { Show, type Accessor } from "solid-js";
 import { Portal } from "solid-js/web";
 import { WordListType } from "./CriteriaForm";
 import { PrefixSidebar } from "./wordComponents/PrefixSidebar";
@@ -21,14 +20,14 @@ function Sidebar(props: SidebarProps) {
   return (
     <Show when={portalTitle() !== ""}>
       <Portal>
-        <div class="m-4 p-4 fixed top-30 bottom-4 right-0 md:w-64  bg-gray-300 border rounded-lg z-40">
-          <button type="button" class="absolute ml-1 mr-1 p-1 top-3 right-3 bg-gray-700 border rounded-sm active:bg-gray-600 text-white/90" onclick={() => props.onClick(portalTitle())}>
+        <div class="fixed top-30 bottom-4 right-4 md:w-64 bg-gray-300 border rounded-lg z-40 flex flex-col overflow-hidden">
+          <button type="button" class="absolute p-1 top-3 right-3 bg-gray-700 border rounded-sm active:bg-gray-600 text-white/90" onclick={() => props.onClick(portalTitle())}>
             x
           </button>
-          <div>
+          <div class="p-4 pb-2 shrink-0">
             Select {portalTitle()} words
           </div>
-          <div class="px-4 pb-4 overflow-y-auto min-h-0">
+          <div class="px-4 pb-4 flex-1 overflow-y-auto min-h-0">
             <PrefixSidebar addedWordList={addedWordList} onAddList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
             <ActionSidebar addedWordList={addedWordList} onAddList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
             <HighContextSidebar prefixWordList={addedWordList} onAddPrefixList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
