@@ -30,8 +30,8 @@ function Sidebar(props: SidebarProps) {
           <div class="px-4 pb-4 flex-1 overflow-y-auto min-h-0">
             <PrefixSidebar addedWordList={addedWordList} onAddList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
             <ActionSidebar addedWordList={addedWordList} onAddList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
-            <HighContextSidebar prefixWordList={addedWordList} onAddPrefixList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
-            <LowContextSidebar prefixWordList={addedWordList} onAddPrefixList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
+            <HighContextSidebar addedWordList={addedWordList} onAddList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
+            <LowContextSidebar addedWordList={addedWordList} onAddList={props.onAddList} onClick={props.onClick} portalTitle={portalTitle} />
           </div>
         </div>
       </Portal>

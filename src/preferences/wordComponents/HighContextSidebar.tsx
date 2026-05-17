@@ -1,39 +1,28 @@
 import { Show, For } from "solid-js";
-import { boolPrefixList, highContextPortalTitle } from "../../constants/criteriaConstants";
 import { WordListType } from "../CriteriaForm";
+import { CheckboxLists } from "./CheckboxLists";
+import { dataHCList, domainHCList, ecomHCList, eventsHCList, highContextPortalTitle, uiHCList } from "../../constants/criteriaConstants";
 
 
 interface HighContextSidebarProps {
   portalTitle: () => string;
-  prefixWordList: () => WordListType[];
-  onAddPrefixList: (e: Event & { currentTarget: HTMLInputElement }, prefixItem: WordListType, isChecked: boolean) => void;
+  addedWordList: () => WordListType[];
+  onAddList: (e: Event & { currentTarget: HTMLInputElement }, prefixItem: WordListType, isChecked: boolean) => void;
   onClick: (sideBarName: string) => void;
 }
 
 export function HighContextSidebar(props: HighContextSidebarProps) {
   const portalTitle = () => props.portalTitle();
-  const prefixWordList = () => props.prefixWordList();
+  const addedWordList = () => props.addedWordList();
+
   return (
     <Show when={portalTitle() == highContextPortalTitle}>
       <div class="m-1 p-1 flex flex-col">
-        <div>
-          <div>
-            <p>
-              Boolean
-            </p>
-            <For each={boolPrefixList}>
-              {(prefixItem) =>
-                <div>
-                  <input type="checkbox" class="mr-4 pr-4"
-                    checked={prefixWordList().map(x => x.id).includes(prefixItem.id)}
-                    onchange={(e) => props.onAddPrefixList(e, prefixItem, e.currentTarget.checked)}
-                  />
-                  {prefixItem.item}
-                </div>
-              }
-            </For>
-          </div>
-        </div>
+        <CheckboxLists categoryName="Domain" allWords={domainHCList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="UI" allWords={uiHCList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="Data" allWords={dataHCList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="E-commerce" allWords={ecomHCList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="Events" allWords={eventsHCList} addedWordList={addedWordList} onAddList={props.onAddList} />
       </div>
     </Show>
   );
