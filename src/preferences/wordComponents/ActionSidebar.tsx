@@ -23,8 +23,8 @@ export function ActionSidebar(props: ActionSidebarProps) {
         <CheckboxLists categoryName="Transformation" allWords={transformationActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
         <CheckboxLists categoryName="Collection" allWords={collectionActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
         <CheckboxLists categoryName="UI lifecycle" allWords={uiLifecycleActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
-        <CheckboxLists categoryName="events" allWords={eventsActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
-        <CheckboxLists categoryName="io" allWords={ioActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="Events" allWords={eventsActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
+        <CheckboxLists categoryName="IO" allWords={ioActionList} addedWordList={addedWordList} onAddList={props.onAddList} />
       </div>
     </Show>
   );
