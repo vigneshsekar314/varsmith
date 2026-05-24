@@ -97,7 +97,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           }} />
         </div>
         <Show when={highContextWordList().length != 0}>
-          <KeywordList labelName="High context list" keywordList={highContextWordList} onRemoveTag={props.onRemoveHighContextList} />
+          <KeywordList labelName="High context word list" keywordList={highContextWordList} onRemoveTag={props.onRemoveHighContextList} />
         </Show>
         <div class="m-2 p-2 flex">
           <label for="txtLowContext" class="ml-2 mr-2 pl-2 pr-2 min-w-md font-sans">Low Context Words</label>
@@ -109,7 +109,7 @@ export function CriteriaPresenter(props: CriteriaPresenterProps) {
           }} />
         </div>
         <Show when={lowContextList().length != 0}>
-          <KeywordList labelName="Low context words" keywordList={lowContextList} onRemoveTag={props.onRemoveLowContextList} />
+          <KeywordList labelName="Low context word list" keywordList={lowContextList} onRemoveTag={props.onRemoveLowContextList} />
         </Show>
         <div class="m-2 p-2 flex">
           <label for="txtVarLength" class="ml-2 pl-2 mr-2 pr-2 min-w-md" >Variable Length</label>
